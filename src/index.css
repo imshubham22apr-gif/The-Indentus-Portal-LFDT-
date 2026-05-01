@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --apple-bg: #F5F5F7;
+    --apple-surface: rgba(255, 255, 255, 0.72);
+    --apple-text: #1d1d1f;
+    --apple-text-secondary: #86868b;
+    --apple-border: rgba(0, 0, 0, 0.1);
+    --apple-accent: #007AFF;
+  }
+
+  .dark {
+    --apple-bg: #000000;
+    --apple-surface: rgba(28, 28, 30, 0.72);
+    --apple-text: #f5f5f7;
+    --apple-text-secondary: #86868b;
+    --apple-border: rgba(255, 255, 255, 0.1);
+    --apple-accent: #0A84FF;
+  }
+
+  body {
+    @apply bg-background-light dark:bg-background-dark text-appleGrey-700 dark:text-appleGrey-100 antialiased selection:bg-appleBlue-light/30 transition-colors duration-500;
+    font-family: 'Inter', -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, helvetica, arial, sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-md bg-surface-light dark:bg-surface-dark border border-appleBorder-light dark:border-appleBorder-dark;
+  }
+
+  .apple-card {
+    @apply glass rounded-2xl p-6 transition-all duration-300 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-white/5;
+  }
+
+  .apple-button-primary {
+    @apply bg-appleBlue-light dark:bg-appleBlue-dark text-white rounded-full px-6 py-2.5 font-medium transition-all duration-300 hover:opacity-90 active:scale-95;
+  }
+
+  .apple-button-secondary {
+    @apply bg-appleGrey-200 dark:bg-appleGrey-600/50 text-appleGrey-700 dark:text-white rounded-full px-6 py-2.5 font-medium transition-all duration-300 hover:bg-appleGrey-300 dark:hover:bg-appleGrey-600 active:scale-95;
+  }
+
+  .nav-item {
+    @apply relative flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ease-out;
+  }
+
+  .nav-item-active {
+    @apply bg-appleBlue-light/10 text-appleBlue-light dark:text-appleBlue-dark font-semibold;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-appleGrey-400/30 rounded-full hover:bg-appleGrey-400/50 transition-colors;
+}
+
+.ease-out-expo {
+  transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
